@@ -36,6 +36,7 @@ jobs:
             PROJECT_DIR=$(find project_src -maxdepth 3 \( -name "build.gradle" -o -name "build.gradle.kts" \) -printf '%h\n' | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
           fi
           echo "Building in: $PROJECT_DIR"
+          find "$PROJECT_DIR" -name "MainActivity.kt" -type f -exec sed -i -E 's/\bsingleLine[[:space:]]*=[[:space:]]*(true|false)/setSingleLine(\1)/g; s/\bsingleLine[[:space:]]*\(/setSingleLine(/g' {} +
           cd "$PROJECT_DIR"
           gradle -Pkotlin.jvm.target.validation.mode=warning assembleDebug
 
